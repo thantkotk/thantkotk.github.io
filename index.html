@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thant Ko — Cyber Security · Cloud &amp; Systems · Network Ops</title>
+  <meta name="description"
+    content="Editorial technical portfolio of a Cyber Security & Computer Science graduate based in Singapore seeking entry-level IT, Field, and Systems Engineer roles." />
+
+  <!-- Google Fonts: Newsreader (serif) & Instrument Sans (sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0F1E26',
+            muted: '#52656F',
+            surface: '#F4F8F9',
+            teal: '#147A85',
+            slateaccent: '#235A72',
+            cerulean: '#1D82A8',
+            sage: '#2E9B70',
+            amberrust: '#D0693F',
+          },
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Instrument Sans', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg: #F8FBFC;
+      --surface: #F2F7F8;
+      --ink: #0F1E26;
+      --muted: #52656F;
+      --teal: #147A85;
+      --slate: #235A72;
+      --cerulean: #1D82A8;
+      --sage: #2E9B70;
+      --amber: #D0693F;
+      --border: rgba(15, 30, 38, 0.08);
+    }
+
+    body {
+      font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    .font-editorial {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+
+    /* Modern Aurora / Mesh Hero Gradient */
+    .hero-band {
+      background:
+        radial-gradient(at 12% 18%, rgba(20, 122, 133, 0.22) 0px, transparent 52%),
+        radial-gradient(at 88% 12%, rgba(29, 130, 168, 0.20) 0px, transparent 48%),
+        radial-gradient(at 52% 85%, rgba(46, 155, 112, 0.16) 0px, transparent 55%),
+        linear-gradient(135deg, #E3F3F4 0%, #EEF6F5 46%, #F6F8F2 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Ambient floating glow orbs */
+    .aurora-orb-1 {
+      position: absolute;
+      top: -120px;
+      left: -80px;
+      width: 460px;
+      height: 460px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(20, 184, 166, 0.22) 0%, rgba(20, 122, 133, 0) 70%);
+      filter: blur(48px);
+      pointer-events: none;
+    }
+
+    .aurora-orb-2 {
+      position: absolute;
+      top: 40px;
+      right: -100px;
+      width: 480px;
+      height: 480px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.18) 0%, rgba(35, 90, 114, 0) 70%);
+      filter: blur(52px);
+      pointer-events: none;
+    }
+
+    /* Gradient Text Utility */
+    .text-gradient {
+      background: linear-gradient(120deg, #0F1E26 0%, #147A85 48%, #1D82A8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .text-gradient-accent {
+      background: linear-gradient(120deg, #147A85 0%, #2E9B70 55%, #1D82A8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Sleek Gradient Ring for Profile Photo */
+    .avatar-ring {
+      background: linear-gradient(135deg, #147A85 0%, #2E9B70 45%, #1D82A8 80%, #0F1E26 100%);
+      box-shadow: 0 20px 45px -15px rgba(20, 122, 133, 0.42);
+    }
+
+    /* Modern Glassmorphic Card */
+    .card-soft {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 12px 32px -16px rgba(15, 30, 38, 0.10),
+        0 0 0 1px rgba(15, 30, 38, 0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card-soft:hover {
+      box-shadow:
+        0 20px 40px -18px rgba(20, 122, 133, 0.18),
+        0 0 0 1px rgba(20, 122, 133, 0.16);
+    }
+
+    /* Gradient top accent bar for 4-column domain cards */
+    .domain-card-1::before,
+    .domain-card-2::before,
+    .domain-card-3::before,
+    .domain-card-4::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      border-top-left-radius: 0.75rem;
+      border-top-right-radius: 0.75rem;
+    }
+
+    .domain-card-1::before {
+      background: linear-gradient(90deg, #147A85, #2DD4BF);
+    }
+
+    .domain-card-2::before {
+      background: linear-gradient(90deg, #235A72, #38BDF8);
+    }
+
+    .domain-card-3::before {
+      background: linear-gradient(90deg, #2E9B70, #34D399);
+    }
+
+    .domain-card-4::before {
+      background: linear-gradient(90deg, #D0693F, #F59E0B);
+    }
+
+    /* Glowing Vertical Gradient Timeline Line */
+    .timeline-line {
+      position: absolute;
+      top: 12px;
+      bottom: 12px;
+      left: 19px;
+      width: 2.5px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #147A85 0%, #1D82A8 35%, #2E9B70 70%, #D0693F 100%);
+      box-shadow: 0 0 12px rgba(20, 122, 133, 0.35);
+    }
+
+    @media (min-width: 768px) {
+      .timeline-line {
+        left: 171px;
+      }
+    }
+
+    /* Gradient Action Button */
+    .btn-gradient {
+      background: linear-gradient(135deg, #147A85 0%, #1D82A8 55%, #235A72 100%);
+      background-size: 160% 160%;
+      transition: background-position 0.35s ease, transform 0.2s ease, box-shadow 0.25s ease;
+      box-shadow: 0 10px 22px -10px rgba(20, 122, 133, 0.55);
+    }
+
+    .btn-gradient:hover {
+      background-position: right center;
+      transform: translateY(-1px);
+      box-shadow: 0 14px 26px -10px rgba(20, 122, 133, 0.65);
+    }
+
+    /* Custom details/summary styling */
+    details>summary {
+      list-style: none;
+    }
+
+    details>summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details[open] .chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Subtle gradient footer */
+    .footer-gradient {
+      background:
+        radial-gradient(at 15% 15%, rgba(20, 122, 133, 0.28) 0px, transparent 50%),
+        radial-gradient(at 85% 85%, rgba(46, 155, 112, 0.18) 0px, transparent 45%),
+        linear-gradient(160deg, #0D1B22 0%, #132A34 52%, #0F1E26 100%);
+    }
+
+    /* Hide print CV on screen */
+    #cvp {
+      display: none;
+    }
+
+    /* Toast notification */
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* Print Stylesheet: Clean A4 Resume */
+    @media print {
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        color: #15232B !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      #cvp {
+        display: block !important;
+        padding: 14mm 15mm;
+        font-family: 'Instrument Sans', system-ui, sans-serif;
+        color: #15232B;
+        font-size: 9.5pt;
+        line-height: 1.42;
+      }
+
+      #cvp h1 {
+        font-family: 'Newsreader', Georgia, serif;
+        font-size: 22pt;
+        font-weight: 600;
+        margin: 0 0 2px 0;
+        color: #15232B;
+      }
+
+      #cvp h2 {
+        font-family: 'Newsreader', Georgia, serif;
+        font-size: 11.5pt;
+        font-weight: 600;
+        color: #1F6F78;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        border-bottom: 1.2px solid #1F6F78;
+        padding-bottom: 3px;
+        margin: 13px 0 7px 0;
+      }
+
+      #cvp .cv-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+      }
+
+      #cvp .cv-muted {
+        color: #5B6B73;
+        font-size: 8.8pt;
+      }
+
+      #cvp ul {
+        margin: 4px 0 0 16px;
+        padding: 0;
+      }
+
+      #cvp li {
+        margin-bottom: 2.5px;
+      }
+
+      #cvp .cv-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Main Web Portfolio Wrapper (Hidden on Print) -->
+  <div class="no-print">
+
+    <!-- Sticky Glassmorphic Top Navigation -->
+    <header
+      class="sticky top-0 z-50 backdrop-blur-xl bg-white/70 border-b border-ink/10 shadow-[0_4px_24px_-12px_rgba(15,30,38,0.08)]">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+        <a href="#top"
+          class="font-editorial text-xl sm:text-2xl font-semibold tracking-tight text-gradient hover:opacity-85 transition-opacity">
+          Thant Ko
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-ink/80">
+          <a href="#about" class="hover:text-teal transition-colors">About</a>
+          <a href="#experience" class="hover:text-teal transition-colors">Work Experience</a>
+          <a href="#projects" class="hover:text-teal transition-colors">Projects &amp; Labs</a>
+          <a href="#education" class="hover:text-teal transition-colors">Education</a>
+          <a href="#skills" class="hover:text-teal transition-colors">Skills</a>
+          <a href="#contact" class="hover:text-teal transition-colors">Contact</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu"
+          class="md:hidden p-2 rounded-lg text-ink hover:bg-teal/10 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu"
+        class="hidden md:hidden bg-white/95 backdrop-blur-xl border-b border-ink/10 px-5 py-4 space-y-3 text-sm font-medium text-ink/85">
+        <a href="#about" class="block py-1 hover:text-teal">About</a>
+        <a href="#experience" class="block py-1 hover:text-teal">Work Experience</a>
+        <a href="#projects" class="block py-1 hover:text-teal">Projects &amp; Labs</a>
+        <a href="#education" class="block py-1 hover:text-teal">Education</a>
+        <a href="#skills" class="block py-1 hover:text-teal">Skills</a>
+        <a href="#contact" class="block py-1 hover:text-teal">Contact</a>
+      </div>
+    </header>
+
+    <!-- Hero Band -->
+    <section id="top" class="hero-band pt-12 pb-28 sm:pt-16 sm:pb-36">
+      <!-- Ambient Aurora Glow Orbs -->
+      <div class="aurora-orb-1" aria-hidden="true"></div>
+      <div class="aurora-orb-2" aria-hidden="true"></div>
+
+      <!-- Subtle SVG Topographic / Network Contour Lines -->
+      <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-[0.20]" xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 700" aria-hidden="true">
+        <g fill="none" stroke="#147A85" stroke-width="1.1">
+          <path d="M-120,180 C160,90 360,290 660,210 C960,130 1160,250 1560,140" />
+          <path d="M-120,235 C180,145 380,340 690,260 C1000,180 1190,300 1560,195" opacity="0.7" />
+          <path d="M-120,295 C200,210 410,390 730,310 C1040,230 1220,350 1560,250" opacity="0.5" />
+          <path d="M-100,480 C210,380 480,550 820,450 C1120,360 1300,470 1560,390" opacity="0.6" />
+          <path d="M-100,535 C240,440 500,595 850,505 C1150,420 1320,520 1560,445" opacity="0.4" />
+        </g>
+        <!-- Subtle network nodes -->
+        <g fill="#235A72" opacity="0.45">
+          <circle cx="280" cy="195" r="3" />
+          <circle cx="660" cy="210" r="3.5" />
+          <circle cx="1060" cy="186" r="3" />
+          <circle cx="820" cy="450" r="3" />
+          <circle cx="1220" cy="260" r="2.5" />
+          <line x1="280" y1="195" x2="660" y2="210" stroke="#235A72" stroke-width="0.6" stroke-dasharray="4 4" />
+          <line x1="660" y1="210" x2="1060" y2="186" stroke="#235A72" stroke-width="0.6" stroke-dasharray="4 4" />
+        </g>
+      </svg>
+
+      <div id="about" class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Hero Left Column -->
+          <div class="lg:col-span-8">
+            <h1
+              class="font-editorial text-4xl sm:text-5xl lg:text-[3.75rem] font-semibold tracking-tight text-gradient leading-[1.08]">
+              Thant Ko
+            </h1>
+            <p class="font-editorial italic text-xl sm:text-2xl text-gradient-accent mt-3 leading-snug">
+              Cyber Security · Cloud &amp; Systems · Network Operations · IT Support
+            </p>
+            <p class="text-xs sm:text-sm uppercase tracking-[0.12em] font-semibold text-muted mt-4">
+              Linux · Docker · Terraform · Python / Flask · FTTH &amp; Optical Testing
+            </p>
+
+            <!-- Two-column editorial bio -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-7 mt-7 text-[15px] leading-relaxed text-ink/85">
+              <p>
+                Cyber Security graduate based in Singapore with a strong foundation in Linux systems administration,
+                cloud infrastructure automation, and defensive security. I enjoy turning complex operational checklists
+                into reliable, reproducible workflows.
+              </p>
+              <p>
+                Currently seeking entry-level IT Support, Field Engineer, or Security Engineer roles. Equally
+                comfortable troubleshooting FTTH fibre broadband connections in the field, containerizing Python web
+                apps, or simulating network defenses in academic labs.
+              </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3 mt-8">
+              <a href="https://linkedin.com/in/thantko" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-ink text-white text-sm font-medium hover:bg-teal transition-all shadow-sm hover:-translate-y-0.5">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+                LinkedIn
+              </a>
+              <a href="https://github.com/thantkotk/" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/85 backdrop-blur-sm text-ink border border-ink/12 text-sm font-medium hover:border-teal hover:text-teal transition-all shadow-sm hover:-translate-y-0.5">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+                </svg>
+                GitHub
+              </a>
+              <a href="mailto:tk.thantko@gmail.com"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/85 backdrop-blur-sm text-ink border border-ink/12 text-sm font-medium hover:border-teal hover:text-teal transition-all shadow-sm hover:-translate-y-0.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                Email
+              </a>
+              <button type="button" onclick="window.print()"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl btn-gradient text-white text-sm font-medium cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                Download CV (PDF)
+              </button>
+            </div>
+          </div>
+
+          <!-- Hero Right Column: Profile Photo Slot with Gradient Ring & SVG Fallback -->
+          <div class="lg:col-span-4 flex justify-start lg:justify-end">
+            <div class="relative">
+              <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-full avatar-ring p-[4px]">
+                <div class="w-full h-full rounded-full bg-white p-[3px] overflow-hidden relative">
+
+                  <img
+                    id="profile-photo"
+                    src="https://drive.google.com/thumbnail?id=13ms6OWFr-tYezNxB_pfsq1AQes00W39D&amp;sz=w1000"
+                    alt="Thant Ko — Profile Photo"
+                    class="w-full h-full rounded-full object-cover object-center"
+                    onerror="this.style.display='none'; document.getElementById('avatar-fallback').style.display='block';"
+                  />
+
+                  <!-- Automatic SVG Monogram Fallback -->
+                  <svg id="avatar-fallback" viewBox="0 0 200 200" class="w-full h-full rounded-full hidden" role="img"
+                    aria-label="Portrait monogram placeholder">
+                    <defs>
+                      <linearGradient id="avatarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#147A85" />
+                        <stop offset="55%" stop-color="#1D82A8" />
+                        <stop offset="100%" stop-color="#0F1E26" />
+                      </linearGradient>
+                    </defs>
+                    <circle cx="100" cy="100" r="100" fill="url(#avatarGrad)" />
+                    <!-- Subtle decorative contour rings -->
+                    <circle cx="100" cy="100" r="82" fill="none" stroke="#E2EFEE" stroke-opacity="0.22"
+                      stroke-width="1" />
+                    <circle cx="100" cy="100" r="64" fill="none" stroke="#E2EFEE" stroke-opacity="0.14" stroke-width="1"
+                      stroke-dasharray="4 4" />
+                    <!-- Minimal silhouette -->
+                    <circle cx="100" cy="76" r="24" fill="#E2EFEE" fill-opacity="0.94" />
+                    <path d="M52,164 C56,128 74,112 100,112 C126,112 144,128 148,164 Z" fill="#E2EFEE"
+                      fill-opacity="0.94" />
+                    <text x="100" y="182" text-anchor="middle" fill="#E2EFEE" font-family="Newsreader, Georgia, serif"
+                      font-size="14" font-style="italic" opacity="0.88">2026</text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Open to work status pill -->
+              <div
+                class="absolute -bottom-2 -right-2 bg-white/95 backdrop-blur-md border border-ink/10 rounded-full px-3.5 py-1.5 shadow-md flex items-center gap-2 text-xs font-semibold text-ink">
+                <span class="relative flex h-2.5 w-2.5">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sage opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sage"></span>
+                </span>
+                Open to work
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience & Platforms Strip -->
+        <div class="mt-12 pt-6 border-t border-ink/10">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
+            <span class="text-xs font-semibold uppercase tracking-[0.14em] text-muted shrink-0">
+              Experience &amp; Platforms
+            </span>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium text-ink/80">
+              <span class="inline-flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-teal"></span> Coventry University
+              </span><span class="inline-flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-teal"></span> Auston College
+              </span>
+              <span class="inline-flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-cerulean"></span> KodeKloud Engineer
+              </span>
+              <a href="https://tryhackme.com/p/thecleanko" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 hover:text-teal transition-colors">
+                <span class="w-1.5 h-1.5 rounded-full bg-sage"></span> TryHackMe ↗
+              </a>
+              <span class="inline-flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-amberrust"></span> Google Cloud Skills
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layered Bottom Wave Divider -->
+      <div class="absolute bottom-0 left-0 right-0 w-full leading-none pointer-events-none">
+        <svg viewBox="0 0 1440 90" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-12 sm:h-20"
+          preserveAspectRatio="none">
+          <path d="M0,45 C240,95 480,5 720,45 C960,85 1200,15 1440,52 L1440,90 L0,90 Z" fill="#F8FBFC"
+            fill-opacity="0.6" />
+          <path d="M0,62 C320,22 640,95 960,55 C1200,25 1340,68 1440,58 L1440,90 L0,90 Z" fill="#F8FBFC" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- 4-Column Domain Strip (Overlapping bottom of hero band) -->
+    <section class="relative z-20 -mt-14 sm:-mt-20 max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <!-- Card 1: Systems & Cloud -->
+        <article class="card-soft domain-card-1 relative rounded-xl p-5 hover:-translate-y-1">
+          <div class="text-xs font-semibold uppercase tracking-[0.1em] text-teal mb-2">01 · Infrastructure</div>
+          <h3 class="font-editorial text-xl font-medium text-ink">Systems &amp; Cloud</h3>
+          <p class="text-sm text-muted mt-2 leading-relaxed">
+            Linux administration, Docker containers, Terraform IaC, and scheduled cron automation pipelines.
+          </p>
+        </article>
+
+        <!-- Card 2: Cyber Security -->
+        <article class="card-soft domain-card-2 relative rounded-xl p-5 hover:-translate-y-1">
+          <div class="text-xs font-semibold uppercase tracking-[0.1em] text-slateaccent mb-2">02 · Defense</div>
+          <h3 class="font-editorial text-xl font-medium text-ink">Cyber Security</h3>
+          <p class="text-sm text-muted mt-2 leading-relaxed">
+            Defensive &amp; offensive fundamentals, IAM policies, threat mitigation, and NDN research.
+          </p>
+        </article>
+
+        <!-- Card 3: Full-Stack Web Dev -->
+        <article class="card-soft domain-card-3 relative rounded-xl p-5 hover:-translate-y-1">
+          <div class="text-xs font-semibold uppercase tracking-[0.1em] text-sage mb-2">03 · Engineering</div>
+          <h3 class="font-editorial text-xl font-medium text-ink">Web Dev</h3>
+          <p class="text-sm text-muted mt-2 leading-relaxed">
+            Python, Flask, SQLAlchemy ORM, relational database design, and passwordless token authentication.
+          </p>
+        </article>
+
+        <!-- Card 4: Network & Field Ops -->
+        <article class="card-soft domain-card-4 relative rounded-xl p-5 hover:-translate-y-1">
+          <div class="text-xs font-semibold uppercase tracking-[0.1em] text-amberrust mb-2">04 · Field Support</div>
+          <h3 class="font-editorial text-xl font-medium text-ink">Network &amp; Field Ops</h3>
+          <p class="text-sm text-muted mt-2 leading-relaxed">
+            FTTH architecture, Fibre Broadband provisioning, optical testing, and structured troubleshooting.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Work Experience Section -->
+    <section id="experience" class="max-w-6xl mx-auto px-5 sm:px-8 pt-20 sm:pt-24">
+      <div class="max-w-2xl mb-10 sm:mb-12">
+        <span class="text-xs font-semibold uppercase tracking-[0.14em] text-gradient-accent">Professional
+          Background</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-gradient mt-2">
+          Work Experience
+        </h2>
+        <p class="text-muted text-[15px] mt-3 leading-relaxed">
+          Hands-on industry experience supporting day-to-day IT operations, endpoint management, Active Directory
+          administration, and system security updates.
+        </p>
+      </div>
+
+      <article class="card-soft rounded-2xl p-6 sm:p-8 border-l-[4px] border-l-teal">
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-ink/10">
+          <div>
+            <h3 class="font-editorial text-2xl font-medium text-ink">
+              IT Support Intern
+            </h3>
+            <p class="text-[15px] text-muted mt-1">
+              Concordia Myanmar — Yangon, Myanmar · November 2023 – April 2024
+            </p>
+          </div>
+          <span
+            class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-gradient-to-r from-teal/15 to-cerulean/15 text-teal shrink-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-teal"></span>
+            Internship
+          </span>
+        </div>
+
+        <ul class="mt-5 space-y-2.5 text-[15px] text-ink/85 leading-relaxed list-disc pl-5 marker:text-teal">
+          <li>Provided technical support for hardware, software, and end-user issues, helping maintain reliable
+            day-to-day IT operations.</li>
+          <li>Installed, configured, and maintained workstations, printers, and peripheral devices across the
+            organization.</li>
+          <li>Managed user access and security credentials through Active Directory in accordance with organizational
+            data privacy requirements.</li>
+          <li>Assisted with security patches, system updates, and infrastructure upgrades in collaboration with senior
+            technicians.</li>
+          <li>Maintained IT asset inventory and technical documentation for equipment and software licenses.</li>
+        </ul>
+
+        <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-ink/10">
+          <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-surface border border-ink/10 text-ink/80">Active
+            Directory</span>
+          <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-surface border border-ink/10 text-ink/80">IT
+            Support</span>
+          <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-surface border border-ink/10 text-ink/80">Patch
+            Management</span>
+          <span
+            class="text-xs font-medium px-2.5 py-1 rounded-md bg-surface border border-ink/10 text-ink/80">Workstation
+            Setup</span>
+          <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-surface border border-ink/10 text-ink/80">Asset
+            Inventory</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Vertical Timeline Section -->
+    <section id="projects" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-24">
+      <div class="max-w-2xl mb-12 sm:mb-14">
+        <span class="text-xs font-semibold uppercase tracking-[0.14em] text-gradient-accent">Selected Work</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-gradient mt-2">
+          Projects and experience
+        </h2>
+        <p class="text-muted text-[15px] mt-3 leading-relaxed">
+          A chronological overview of hands-on systems engineering labs, full-stack application development, academic
+          security research, and field operations preparation.
+        </p>
+      </div>
+
+      <div class="relative">
+        <!-- Glowing Vertical Gradient Line -->
+        <div class="timeline-line" aria-hidden="true"></div>
+
+        <div class="space-y-10 sm:space-y-12">
+
+          <!-- Stop 1: KodeKloud Engineer & TryHackMe Labs -->
+          <article class="relative grid grid-cols-1 md:grid-cols-[152px_40px_1fr] gap-y-2 md:gap-y-0 items-start">
+            <div class="pl-12 md:pl-0 md:text-right md:pr-2 md:pt-1">
+              <span class="font-editorial italic text-base sm:text-lg text-teal font-medium">2025 – Present</span>
+            </div>
+            <div class="absolute left-[11px] top-1.5 md:static md:flex md:justify-center md:pt-1.5 z-10">
+              <span
+                class="block w-[18px] h-[18px] rounded-full bg-white border-[4px] border-teal shadow-[0_0_12px_rgba(20,122,133,0.45)]"></span>
+            </div>
+            <div class="pl-12 md:pl-4">
+              <div class="card-soft rounded-2xl p-6 sm:p-7">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="font-editorial text-2xl font-medium text-ink">KodeKloud Engineer &amp; TryHackMe Labs</h3>
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal/10 text-teal">Systems &amp;
+                    Security</span>
+                </div>
+                <p class="text-sm text-muted mt-1">Self-Directed Labs · KodeKloud · TryHackMe · Google Cloud Skills</p>
+                <p class="text-[15px] text-ink/85 mt-4 leading-relaxed">
+                  Completed scenario-based production-like tickets spanning Linux server hardening, SSH key management,
+                  cron job automation, Docker container networking, and Infrastructure as Code with Terraform.
+                  Reinforced defensive security concepts through TryHackMe SOC/network paths and Google Cloud IAM labs.
+                </p>
+                <div class="flex flex-wrap items-center justify-between gap-3 mt-4">
+                  <div class="flex flex-wrap gap-2">
+                    <span
+                      class="text-xs font-medium px-2.5 py-1 rounded-md bg-surface border border-ink/10 text-ink/80">Linux
+                      Admin</span>
+                    <span
+                      class="text-xs font-medium px-2.5 py-1 rounded-md bg-surface border border-ink/10 text-ink/80">Docker</span>
+                    <span
+                      class="text-xs font-medium px-2.5 py-1 rounded-md bg-surface border border-ink/10 text-ink/80">Terraform</span>
+                    <span
+                      class="text-xs font-medium px-2.5 py-1 rounded-md bg-surface border border-ink/10 text-ink/80">Cron
+                      Automation</span>
+                    <span
+                      class="text-xs font-medium px-2.5 py-1 rounded-md bg-surface border border-ink/10 text-ink/80">GCP
+                      IAM</span>
+                  </div>
+                  <a href="https://tryhackme.com/p/thecleanko" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-teal hover:text-cerulean underline underline-offset-4 transition-colors">
+                    View TryHackMe Certificates &amp; Badges ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Stop 2: Integrated Rental Booking System (IRBS) -->
+          <article class="relative grid grid-cols-1 md:grid-cols-[152px_40px_1fr] gap-y-2 md:gap-y-0 items-start">
+            <div class="pl-12 md:pl-0 md:text-right md:pr-2 md:pt-1">
+              <span class="font-editorial italic text-base sm:text-lg text-cerulean font-medium">2024 – 2025</span>
+            </div>
+            <div class="absolute left-[11px] top-1.5 md:static md:flex md:justify-center md:pt-1.5 z-10">
+              <span
+                class="block w-[18px] h-[18px] rounded-full bg-white border-[4px] border-cerulean shadow-[0_0_12px_rgba(29,130,168,0.45)]"></span>
+            </div>
+            <div class="pl-12 md:pl-4">
+              <div class="card-soft rounded-2xl p-6 sm:p-7">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="font-editorial text-2xl font-medium text-ink">Integrated Rental Booking System (IRBS)</h3>
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-cerulean/10 text-cerulean">Full-Stack
+                    Web App</span>
+                </div>
+                <p class="text-sm text-muted mt-1">Singapore Private Car Rental Platform · Python, Flask, SQLAlchemy,
+                  MySQL/SQLite</p>
+                <p class="text-[15px] text-ink/85 mt-4 leading-relaxed">
+                  Designed and built a full-stack booking and fleet management web application tailored for private car
+                  rentals in Singapore. Implemented relational schemas with SQLAlchemy ORM and replaced traditional
+                  password storage with time-limited, signed email token-based passwordless authentication.
+                </p>
+
+                <!-- 3-Column Output / Highlights Grid inside card -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5 pt-5 border-t border-ink/10">
+                  <div class="bg-surface/90 rounded-xl p-3.5 border border-ink/5">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-cerulean">Auth Flow</div>
+                    <div class="text-sm font-medium text-ink mt-1">Passwordless Email Tokens</div>
+                    <p class="text-xs text-muted mt-1">Single-use expiring links eliminating credential-stuffing risk.
+                    </p>
+                  </div>
+                  <div class="bg-surface/90 rounded-xl p-3.5 border border-ink/5">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-cerulean">Data Layer</div>
+                    <div class="text-sm font-medium text-ink mt-1">SQLAlchemy ORM</div>
+                    <p class="text-xs text-muted mt-1">Portable schema supporting both SQLite dev &amp; MySQL prod.</p>
+                  </div>
+                  <div class="bg-surface/90 rounded-xl p-3.5 border border-ink/5">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-cerulean">Operations</div>
+                    <div class="text-sm font-medium text-ink mt-1">End-to-End Booking</div>
+                    <p class="text-xs text-muted mt-1">Vehicle availability checks, conflict prevention &amp; admin
+                      dashboard.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Stop 3: Hybrid Defense Against Interest Flooding Attacks (NDN) -->
+          <article class="relative grid grid-cols-1 md:grid-cols-[152px_40px_1fr] gap-y-2 md:gap-y-0 items-start">
+            <div class="pl-12 md:pl-0 md:text-right md:pr-2 md:pt-1">
+              <span class="font-editorial italic text-base sm:text-lg text-sage font-medium">2024</span>
+            </div>
+            <div class="absolute left-[11px] top-1.5 md:static md:flex md:justify-center md:pt-1.5 z-10">
+              <span
+                class="block w-[18px] h-[18px] rounded-full bg-white border-[4px] border-sage shadow-[0_0_12px_rgba(46,155,112,0.45)]"></span>
+            </div>
+            <div class="pl-12 md:pl-4">
+              <div class="card-soft rounded-2xl p-6 sm:p-7">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="font-editorial text-2xl font-medium text-ink">Hybrid Defense Against Interest Flooding
+                    Attacks (NDN)</h3>
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sage/10 text-sage">Research
+                    Proposal</span>
+                </div>
+                <p class="text-sm text-muted mt-1">Named Data Networking (NDN) · ndnSIM Simulation · Coventry University
+                </p>
+                <p class="text-[15px] text-ink/85 mt-4 leading-relaxed">
+                  Authored an academic research proposal evaluating a hybrid mitigation framework against Interest
+                  Flooding Attacks (IFA) targeting Pending Interest Tables (PIT) inside Named Data Networking routers.
+                  Designed controlled simulation topologies in ndnSIM to measure PIT occupancy and legitimate Interest
+                  Satisfaction Ratio (ISR).
+                </p>
+
+                <!-- Expandable Details Section -->
+                <details class="mt-5 group bg-surface/70 rounded-xl border border-ink/10 overflow-hidden">
+                  <summary
+                    class="flex items-center justify-between px-4 py-3 text-sm font-medium text-ink cursor-pointer hover:bg-surface transition-colors">
+                    <span>Key findings &amp; architecture notes</span>
+                    <svg class="chevron w-4 h-4 text-muted transition-transform duration-200" fill="none"
+                      stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </summary>
+                  <div class="px-4 pb-4 pt-2 text-sm text-ink/80 space-y-2 border-t border-ink/5">
+                    <p><strong class="text-ink">Problem Statement:</strong> Malicious consumers flood edge routers with
+                      spoofed or non-existent Interest prefixes, exhausting PIT memory and dropping legitimate traffic.
+                    </p>
+                    <p><strong class="text-ink">Hybrid Architecture:</strong> Combines lightweight per-interface
+                      Interest satisfaction monitoring with dynamic rate-limiting and prefix-level anomaly scoring
+                      before pushing upstream.</p>
+                    <p><strong class="text-ink">Evaluation Metrics:</strong> Tracked PIT utilization, Interest
+                      Satisfaction Ratio (ISR), average round-trip delay, and router overhead across baseline vs.
+                      mitigated ndnSIM runs.</p>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </article>
+
+          <!-- Stop 4: Technical Field Engineering Preparation -->
+          <article class="relative grid grid-cols-1 md:grid-cols-[152px_40px_1fr] gap-y-2 md:gap-y-0 items-start">
+            <div class="pl-12 md:pl-0 md:text-right md:pr-2 md:pt-1">
+              <span class="font-editorial italic text-base sm:text-lg text-amberrust font-medium">2025 – 2026</span>
+            </div>
+            <div class="absolute left-[11px] top-1.5 md:static md:flex md:justify-center md:pt-1.5 z-10">
+              <span
+                class="block w-[18px] h-[18px] rounded-full bg-white border-[4px] border-amberrust shadow-[0_0_12px_rgba(208,105,63,0.45)]"></span>
+            </div>
+            <div class="pl-12 md:pl-4">
+              <div class="card-soft rounded-2xl p-6 sm:p-7">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="font-editorial text-2xl font-medium text-ink">Technical Field Engineering Preparation</h3>
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amberrust/10 text-amberrust">Telecom
+                    &amp; Field Ops</span>
+                </div>
+                <p class="text-sm text-muted mt-1">Singapore FTTH Infrastructure · Fibre Broadband · Digital TV &amp;
+                  Voice</p>
+                <p class="text-[15px] text-ink/85 mt-4 leading-relaxed">
+                  Structured hands-on study of Singapore’s Next Gen NBN and FTTH last-mile delivery—covering optical
+                  termination points (TP), ONT/router provisioning, Digital TV/Voice service verification, optical
+                  splicing fundamentals, and OTDR/power-meter testing workflows for rapid fault isolation.
+                </p>
+                <div class="flex flex-wrap gap-2 mt-4">
+                  <span
+                    class="text-xs font-medium px-2.5 py-1 rounded-md bg-surface border border-ink/10 text-ink/80">FTTH
+                    / NGNBN</span>
+                  <span
+                    class="text-xs font-medium px-2.5 py-1 rounded-md bg-surface border border-ink/10 text-ink/80">Optical
+                    Testing</span>
+                  <span
+                    class="text-xs font-medium px-2.5 py-1 rounded-md bg-surface border border-ink/10 text-ink/80">Fibre
+                    Splicing</span>
+                  <span
+                    class="text-xs font-medium px-2.5 py-1 rounded-md bg-surface border border-ink/10 text-ink/80">ONT
+                    Provisioning</span>
+                  <span
+                    class="text-xs font-medium px-2.5 py-1 rounded-md bg-surface border border-ink/10 text-ink/80">Fault
+                    Isolation</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education"
+      class="bg-gradient-to-b from-surface/90 to-[#EAF3F4]/70 border-y border-ink/5 py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="mb-10">
+          <span class="text-xs font-semibold uppercase tracking-[0.14em] text-gradient-accent">Academic
+            Background</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-gradient mt-2">Education</h2>
+        </div>
+
+        <div class="space-y-6">
+          <!-- 1) Bachelor's Degree -->
+          <article class="card-soft rounded-2xl p-6 sm:p-8 border-l-[4px] border-l-teal">
+            <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-ink/10">
+              <div>
+                <h3 class="font-editorial text-2xl font-medium text-ink">
+                  Bachelor of Science with Honours in Cyber Security
+                </h3>
+                <p class="text-[15px] text-muted mt-1">
+                  Awarded by Coventry University (UK) · Delivered at PSB Academy (Singapore) · July 2024 – October 2025
+                </p>
+              </div>
+              <span
+                class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-sage/15 text-sage shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
+                Completed
+              </span>
+            </div>
+            <dl class="divide-y divide-ink/5 mt-2">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 py-3 last:pb-0">
+                <dt class="md:col-span-3 text-sm font-semibold text-muted">Relevant Modules</dt>
+                <dd class="md:col-span-9 text-[15px] text-ink/85 leading-relaxed">
+                  Secure Programming, Cryptography, Computer Forensics, Internet of Things
+                </dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- 2) Diploma -->
+          <article class="card-soft rounded-2xl p-6 sm:p-8 border-l-[4px] border-l-cerulean">
+            <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-ink/10">
+              <div>
+                <h3 class="font-editorial text-2xl font-medium text-ink">
+                  Higher Diploma in Infrastructure &amp; Networks
+                </h3>
+                <p class="text-[15px] text-muted mt-1">
+                  Auston College – Yangon, Myanmar · November 2022 – December 2023
+                </p>
+              </div>
+              <span
+                class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-sage/15 text-sage shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
+                Completed
+              </span>
+            </div>
+            <dl class="divide-y divide-ink/5 mt-2">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 py-3 last:pb-0">
+                <dt class="md:col-span-3 text-sm font-semibold text-muted">Relevant Modules</dt>
+                <dd class="md:col-span-9 text-[15px] text-ink/85 leading-relaxed">
+                  Virtualization, Forensics &amp; Security, Computer Architecture &amp; Network Implementation
+                </dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Certifications Card -->
+    <section id="skills" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-24">
+      <div class="mb-10">
+        <span class="text-xs font-semibold uppercase tracking-[0.14em] text-gradient-accent">Capabilities</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-gradient mt-2">Skills &amp; Certifications
+        </h2>
+      </div>
+
+      <div class="card-soft domain-card-1 relative rounded-2xl p-6 sm:p-9">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
+          <!-- Technical Stack -->
+          <div>
+            <h3 class="font-editorial text-xl font-medium text-ink mb-3 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-teal to-[#2DD4BF]"></span> Technical Stack
+            </h3>
+            <p class="text-[15px] text-ink/85 leading-relaxed">
+              Python, Flask, SQLAlchemy, HTML5, CSS3, Bash Scripting, SQL (MySQL &amp; SQLite), Git / GitHub, REST APIs.
+            </p>
+          </div>
+
+          <!-- Tools & Platforms -->
+          <div>
+            <h3 class="font-editorial text-xl font-medium text-ink mb-3 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-cerulean to-[#38BDF8]"></span> Tools &amp;
+              Platforms
+            </h3>
+            <p class="text-[15px] text-ink/85 leading-relaxed">
+              Linux (Ubuntu / CentOS / Debian), Docker, Terraform, cron, Google Cloud Platform (IAM, Compute), KodeKloud
+              Engineer, VS Code.
+            </p>
+          </div>
+
+          <!-- Security & Networking -->
+          <div>
+            <h3 class="font-editorial text-xl font-medium text-ink mb-3 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-sage to-[#34D399]"></span> Security &amp;
+              Networking
+            </h3>
+            <p class="text-[15px] text-ink/85 leading-relaxed">
+              TCP/IP, DNS, DHCP, SSH, Firewalls (UFW/iptables), Wireshark, FTTH &amp; Fibre Broadband, Optical Power
+              Testing, TryHackMe Labs.
+            </p>
+          </div>
+
+          <!-- Languages -->
+          <div>
+            <h3 class="font-editorial text-xl font-medium text-ink mb-3 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-amberrust to-[#F59E0B]"></span> Languages
+              &amp; Readiness
+            </h3>
+            <p class="text-[15px] text-ink/85 leading-relaxed">
+              English &amp; Burmese (Fluent / Professional Working), Spanish &amp; Japanese (Basic conversational).
+              Eligible for local full-time & shift roles.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer with Modern Gradient & SVG Wave Transition -->
+    <footer id="contact" class="relative footer-gradient text-white mt-6">
+      <!-- Top Wave Transition -->
+      <div class="absolute -top-12 sm:-top-16 left-0 right-0 w-full leading-none pointer-events-none">
+        <svg viewBox="0 0 1440 70" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-12 sm:h-16"
+          preserveAspectRatio="none">
+          <path d="M0,38 C300,78 600,0 900,38 C1160,70 1320,18 1440,32 L1440,70 L0,70 Z" fill="#0F2028" />
+        </svg>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-10 border-b border-white/10">
+          <div class="max-w-xl">
+            <span class="text-xs font-semibold uppercase tracking-[0.14em] text-[#7DD3D8]">Contact</span>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-white mt-2">
+              Let’s connect.
+            </h2>
+            <p class="text-white/75 text-[15px] mt-3 leading-relaxed">
+              Open to entry-level IT Support, Field Engineer, or Security Engineer roles. Feel free to reach out via
+              email or LinkedIn.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="https://github.com/thantkotk/" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 text-white text-sm font-medium hover:bg-white/20 transition-colors backdrop-blur-sm">
+              GitHub
+            </a>
+            <a href="https://linkedin.com/in/thantko" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 text-white text-sm font-medium hover:bg-white/20 transition-colors backdrop-blur-sm">
+              LinkedIn
+            </a>
+            <a href="mailto:tk.thantko@gmail.com"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl btn-gradient text-white text-sm font-medium">
+              Email Me
+            </a>
+            <button type="button" onclick="copyEmail()"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/25 text-white/90 text-sm font-medium hover:bg-white/10 transition-colors cursor-pointer">
+              Copy Email
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-6 text-xs text-white/55">
+          <p>© <span id="year">2026</span> Thant Ko</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Copy Notification Toast -->
+  <div id="toast"
+    class="no-print fixed bottom-6 right-6 z-50 opacity-0 translate-y-3 pointer-events-none bg-ink text-white text-sm px-4 py-2.5 rounded-xl shadow-lg border border-white/10">
+    Email address copied to clipboard!
+  </div>
+
+  <!-- Hidden Print-Only A4 Resume (#cvp) -->
+  <section id="cvp" aria-hidden="true">
+    <div class="cv-row" style="border-bottom: 2px solid #15232B; padding-bottom: 8px; margin-bottom: 10px;">
+      <div>
+        <h1>Thant Ko</h1>
+        <div style="font-family: 'Newsreader', Georgia, serif; font-style: italic; color: #1F6F78; font-size: 11pt;">
+          Cyber Security · Cloud &amp; Systems · Network Operations · IT Support
+        </div>
+      </div>
+      <div style="text-align: right;" class="cv-muted">
+        <div>Singapore</div>
+        <div>tk.thantko@gmail.com</div>
+        <div>github.com/thantkotk · linkedin.com/in/thantko</div>
+      </div>
+    </div>
+
+    <h2>Profile</h2>
+    <p id="cv-profile" style="margin: 0;"></p>
+
+    <h2>Work Experience</h2>
+    <div id="cv-experience"></div>
+
+    <h2>Projects &amp; Hands-On Experience</h2>
+    <div id="cv-projects"></div>
+
+    <h2>Education</h2>
+    <div id="cv-education"></div>
+
+    <h2>Skills &amp; Languages</h2>
+    <div id="cv-skills" class="cv-grid-2"></div>
+  </section>
+
+  <!-- Minimal JavaScript -->
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    function copyEmail() {
+      const email = 'tk.thantko@gmail.com';
+      const temp = document.createElement('textarea');
+      temp.value = email;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('Email copied: ' + email);
+      } catch (err) {
+        showToast('Please copy manually: ' + email);
+      }
+      document.body.removeChild(temp);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+      }, 2600);
+    }
+    // Auto-sync
+    function syncPrintCV() {
+      // 1. Profile 
+      const bioParas = document.querySelectorAll('#about .sm\\:grid-cols-2 p');
+      document.getElementById('cv-profile').textContent =
+        Array.from(bioParas).map(p => p.textContent.trim()).join(' ');
+
+      // 2. Work Experience
+      const expContainer = document.getElementById('cv-experience');
+      expContainer.innerHTML = '';
+      document.querySelectorAll('#experience article').forEach(card => {
+        const title = card.querySelector('h3')?.textContent.trim() || '';
+        const meta = card.querySelector('p')?.textContent.trim() || '';
+        const bullets = Array.from(card.querySelectorAll('li'))
+          .map(li => `<li>${li.textContent.trim()}</li>`).join('');
+        expContainer.innerHTML += `
+          <div style="margin-bottom: 8px;">
+            <div class="cv-row"><strong>${title}</strong></div>
+            <div class="cv-muted">${meta}</div>
+            <ul>${bullets}</ul>
+          </div>`;
+      });
+
+      // 3. Projects & Labs 
+      const projContainer = document.getElementById('cv-projects');
+      projContainer.innerHTML = '';
+      document.querySelectorAll('#projects article').forEach(card => {
+        const date = card.querySelector('span')?.textContent.trim() || '';
+        const title = card.querySelector('h3')?.textContent.trim() || '';
+        const meta = card.querySelector('p.text-sm.text-muted')?.textContent.trim() || '';
+        const desc = card.querySelector('p.text-\\[15px\\]')?.textContent.trim() || '';
+        projContainer.innerHTML += `
+          <div style="margin-bottom: 8px;">
+            <div class="cv-row">
+              <strong>${title}</strong>
+              <span class="cv-muted">${date}</span>
+            </div>
+            <div class="cv-muted">${meta}</div>
+            <p style="margin: 2px 0 0 0;">${desc}</p>
+          </div>`;
+      });
+
+      // 4. Education 
+      const eduContainer = document.getElementById('cv-education');
+      eduContainer.innerHTML = '';
+      document.querySelectorAll('#education article').forEach(card => {
+        const title = card.querySelector('h3')?.textContent.trim() || '';
+        const meta = card.querySelector('p')?.textContent.trim() || '';
+        const modules = card.querySelector('dd')?.textContent.trim() || '';
+        eduContainer.innerHTML += `
+          <div style="margin-bottom: 6px;">
+            <div class="cv-row"><strong>${title}</strong></div>
+            <div class="cv-muted">${meta}</div>
+            ${modules ? `<div class="cv-muted">Relevant Modules: ${modules}</div>` : ''}
+          </div>`;
+      });
+
+      // 5. Skills & Languages 
+      const skillsContainer = document.getElementById('cv-skills');
+      skillsContainer.innerHTML = '';
+      document.querySelectorAll('#skills .grid > div').forEach(block => {
+        const heading = block.querySelector('h3')?.textContent.trim() || '';
+        const text = block.querySelector('p')?.textContent.trim() || '';
+        skillsContainer.innerHTML += `<div><strong>${heading}:</strong> ${text}</div>`;
+      });
+    }
+
+    syncPrintCV();
+    window.addEventListener('beforeprint', syncPrintCV);
+  </script>
+</body>
+
+</html>
